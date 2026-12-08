@@ -35,10 +35,10 @@ sentinel-os/
 Deterministic task scheduler with quorum-based consensus. Every agent action is sequenced, verified, and reproducible. No agent executes without a valid task slot and quorum approval.
 
 ### `sandbox/` — Zero-Trust Airlock
-Capability-token enforcement at every boundary. No agent escapes its declared permissions. Wraps [Sentinel Engine](https://github.com/rcortez056-spec/sentinel-guard-engine) for real-time threat detection and [Airlock](https://github.com/rcortez056-spec/airlock) for hard isolation.
+Capability-token enforcement at every boundary. No agent escapes its declared permissions. Wraps [Sentinel Engine](https://github.com/rcortez056-spec/sentinel_guard_engine) for real-time threat detection and [Airlock](https://github.com/rcortez056-spec/airlock) for hard isolation.
 
 ### `ledger/` — Merkle DAG State Store
-Append-only state store with cryptographic hash chaining. Every state transition is immutable and replayable. Powered by [immutable-ledger](https://github.com/rcortez056-spec/immutable-ledger). Tamper detection built in.
+Append-only state store with cryptographic hash chaining. Every state transition is immutable and replayable. Powered by [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger). Tamper detection built in.
 
 ### `mesh/` — Model Router & FinOps
 Semantic cache, rate-limit enforcement, and cost metering across model providers. Routes agent requests to the right model at the right cost tier.
@@ -55,9 +55,9 @@ Live control plane showing agent fleet status, event feed, ledger state, and thr
 
 | Repo | Role in SentinelOS |
 |------|--------------------|
-| [sentinel-guard-engine](https://github.com/rcortez056-spec/sentinel-guard-engine) | Threat detection layer powering `sandbox/` |
+| [sentinel_guard_engine](https://github.com/rcortez056-spec/sentinel_guard_engine) | Threat detection layer powering `sandbox/` |
 | [airlock](https://github.com/rcortez056-spec/airlock) | Hard isolation boundary for `sandbox/` |
-| [immutable-ledger](https://github.com/rcortez056-spec/immutable-ledger) | Merkle DAG state store powering `ledger/` |
+| [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger) | Merkle DAG state store powering `ledger/` |
 
 ---
 

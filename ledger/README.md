@@ -29,4 +29,4 @@ ledger.replay(from_block=9330, to_block=9342)
 
 ## Related
 
-- [immutable-ledger](https://github.com/rcortez056-spec/immutable-ledger) — Core Merkle DAG implementation
+- [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger) — Core Merkle DAG implementation
