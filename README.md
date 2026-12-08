@@ -2,7 +2,7 @@
 
 **Distributed Autonomous Agent Operating System & Deterministic Runtime**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-SentinelOS-00ff9d?style=for-the-badge&logo=vercel&logoColor=black)](https://sentinel-os.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-SentinelOS-00ff9d?style=for-the-badge&logo=vercel&logoColor=black)](https://sentinel-os-wheat.vercel.app)
 [![Built by Ramon Cortez](https://img.shields.io/badge/Built%20by-Ramon%20Cortez-00e5ff?style=for-the-badge)](https://linkedin.com/in/ramon-cortez-a227a2112)
 
 ---
