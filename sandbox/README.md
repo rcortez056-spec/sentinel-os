@@ -9,7 +9,7 @@ The isolation boundary for every agent in SentinelOS. No agent executes outside 
 - Issue capability tokens scoped to a specific agent, action, and TTL
 - Enforce token validation at every tool call boundary
 - Block and log any unauthorized capability request
-- Integrate with [Sentinel Engine](https://github.com/rcortez056-spec/sentinel-engine) for real-time threat detection
+- Integrate with [Sentinel Engine](https://github.com/rcortez056-spec/sentinel-guard-engine) for real-time threat detection
 - Isolate flagged agents pending quorum review
 
 ## Interface
@@ -28,5 +28,5 @@ sandbox.isolate(agent_id="agent-7", reason="capability_mismatch")
 
 ## Related
 
-- [sentinel-engine](https://github.com/rcortez056-spec/sentinel-engine) — Threat detection powering this layer
+- [sentinel-guard-engine](https://github.com/rcortez056-spec/sentinel-guard-engine) — Threat detection powering this layer
 - [airlock](https://github.com/rcortez056-spec/airlock) — Hard isolation boundary implementation

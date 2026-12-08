@@ -35,7 +35,7 @@ sentinel-os/
 Deterministic task scheduler with quorum-based consensus. Every agent action is sequenced, verified, and reproducible. No agent executes without a valid task slot and quorum approval.
 
 ### `sandbox/` — Zero-Trust Airlock
-Capability-token enforcement at every boundary. No agent escapes its declared permissions. Wraps [Sentinel Engine](https://github.com/rcortez056-spec/sentinel-engine) for real-time threat detection and [Airlock](https://github.com/rcortez056-spec/airlock) for hard isolation.
+Capability-token enforcement at every boundary. No agent escapes its declared permissions. Wraps [Sentinel Engine](https://github.com/rcortez056-spec/sentinel-guard-engine) for real-time threat detection and [Airlock](https://github.com/rcortez056-spec/airlock) for hard isolation.
 
 ### `ledger/` — Merkle DAG State Store
 Append-only state store with cryptographic hash chaining. Every state transition is immutable and replayable. Powered by [immutable-state-ledger](https://github.com/rcortez056-spec/immutable-state-ledger). Tamper detection built in.
@@ -55,7 +55,7 @@ Live control plane showing agent fleet status, event feed, ledger state, and thr
 
 | Repo | Role in SentinelOS |
 |------|--------------------|
-| [sentinel-engine](https://github.com/rcortez056-spec/sentinel-engine) | Threat detection layer powering `sandbox/` |
+| [sentinel-guard-engine](https://github.com/rcortez056-spec/sentinel-guard-engine) | Threat detection layer powering `sandbox/` |
 | [airlock](https://github.com/rcortez056-spec/airlock) | Hard isolation boundary for `sandbox/` |
 | [immutable-state-ledger](https://github.com/rcortez056-spec/immutable-state-ledger) | Merkle DAG state store powering `ledger/` |
 
