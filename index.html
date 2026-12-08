@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>SentinelOS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+  :root {
+    --bg: #04070f;
+    --bg2: #080d1a;
+    --bg3: #0d1526;
+    --panel: #0a1020;
+    --border: #1a2540;
+    --green: #00ff9d;
+    --green-dim: #00cc7a;
+    --red: #ff4f6a;
+    --yellow: #ffd700;
+    --cyan: #00e5ff;
+    --white: #e8eaf0;
+    --muted: #5a6a8a;
+    --fg: #e8eaf0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--green) 0%, var(--cyan) 100%);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+  .logo-text span { color: var(--green); }
+  .logo-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+  .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+  .badge-green { background: rgba(0,255,157,0.12); color: var(--green); border: 1px solid rgba(0,255,157,0.25); }
+  .badge-cyan  { background: rgba(0,229,255,0.12); color: var(--cyan);  border: 1px solid rgba(0,229,255,0.25); }
+  .badge-yellow{ background: rgba(255,215,0,0.12);  color: var(--yellow);border: 1px solid rgba(255,215,0,0.25); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+    padding: 48px 32px 36px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .hero-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .tag {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ── KPI ROW ── */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi {
+    background: var(--panel);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .kpi-val {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .kpi-val.green  { color: var(--green); }
+  .kpi-val.cyan   { color: var(--cyan); }
+  .kpi-val.yellow { color: var(--yellow); }
+  .kpi-val.red    { color: var(--red); }
+  .kpi-label { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: 0.5px; }
+
+  /* ── MAIN GRID ── */
+  .main { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  @media (max-width: 800px) { .main { grid-template-columns: 1fr; } }
+
+  /* ── TERMINAL PANEL ── */
+  .terminal-panel {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 800px) { .terminal-panel { border-right: none; } }
+
+  .panel-header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+  }
+  .dot-row { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .terminal-body {
+    background: #020408;
+    padding: 16px;
+    height: 360px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .terminal-body::-webkit-scrollbar { width: 4px; }
+  .terminal-body::-webkit-scrollbar-track { background: transparent; }
+  .terminal-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .t-line { display: flex; gap: 8px; align-items: flex-start; }
+  .t-prompt { color: var(--green); flex-shrink: 0; }
+  .t-cmd { color: var(--cyan); }
+  .t-pass { color: var(--green); }
+  .t-fail { color: var(--red); }
+  .t-warn { color: var(--yellow); }
+  .t-info { color: var(--muted); }
+  .t-sys  { color: #4a5a7a; }
+  .t-white{ color: var(--white); }
+  .cursor {
+    display: inline-block;
+    width: 7px; height: 13px;
+    background: var(--green);
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── SUBSYSTEMS PANEL ── */
+  .subsystems-panel { border-bottom: 1px solid var(--border); }
+
+  .subsystem-list { padding: 8px 0; }
+  .subsystem-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(26,37,64,0.5);
+    gap: 12px;
+    transition: background 0.2s;
+  }
+  .subsystem-item:hover { background: rgba(255,255,255,0.02); }
+  .subsystem-left { display: flex; align-items: center; gap: 10px; }
+  .subsystem-icon {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .subsystem-name { font-size: 13px; font-weight: 600; }
+  .subsystem-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .subsystem-status {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .status-online  { background: rgba(0,255,157,0.12); color: var(--green); }
+  .status-active  { background: rgba(0,229,255,0.12); color: var(--cyan); }
+  .status-ready   { background: rgba(255,215,0,0.12);  color: var(--yellow); }
+  .status-standby { background: rgba(90,106,138,0.15); color: var(--muted); }
+
+  /* ── EVENT FEED ── */
+  .feed-panel { border-right: 1px solid var(--border); }
+  @media (max-width: 800px) { .feed-panel { border-right: none; } }
+
+  .event-feed {
+    height: 240px;
+    overflow-y: auto;
+    padding: 8px 0;
+  }
+  .event-feed::-webkit-scrollbar { width: 4px; }
+  .event-feed::-webkit-scrollbar-track { background: transparent; }
+  .event-feed::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .event-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 16px;
+    border-bottom: 1px solid rgba(26,37,64,0.3);
+  }
+  .event-time { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--muted); flex-shrink: 0; margin-top: 2px; }
+  .event-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .event-text { font-size: 12px; line-height: 1.4; }
+  .event-sub  { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+
+  /* ── ARCHITECTURE PANEL ── */
+  .arch-panel {}
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px;
+  }
+  .arch-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .arch-card-title {
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 6px;
+  }
+  .arch-card-body { font-size: 10px; color: var(--muted); line-height: 1.5; }
+  .arch-card-tag {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer a { color: var(--green); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon">⚙</div>
+    <div>
+      <div class="logo-text"><span>Sentinel</span>OS</div>
+      <div class="logo-sub">Deterministic Autonomous Agent Runtime & Control Plane</div>
+    </div>
+  </div>
+  <div class="header-badges">
+    <span class="badge badge-green">RUNTIME: ONLINE</span>
+    <span class="badge badge-cyan">6 SUBSYSTEMS</span>
+    <span class="badge badge-yellow">v1.0.0</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Autonomous Agent <span>Operating System</span></h1>
+  <p>The foundational infrastructure layer that sits beneath every agent, model, and gateway — controlling how multi-agent swarms are scheduled, isolated, verified, and audited at enterprise scale.</p>
+  <div class="hero-tags">
+    <span class="tag">execution-kernel</span>
+    <span class="tag">zero-trust-sandbox</span>
+    <span class="tag">merkle-ledger</span>
+    <span class="tag">model-mesh</span>
+    <span class="tag">redteam-harness</span>
+    <span class="tag">control-plane</span>
+  </div>
+</div>
+
+<!-- KPI ROW -->
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-val green" id="kpi-tasks">0</div>
+    <div class="kpi-label">TASKS SCHEDULED</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val cyan" id="kpi-agents">0</div>
+    <div class="kpi-label">AGENTS RUNNING</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val yellow" id="kpi-blocks">0</div>
+    <div class="kpi-label">LEDGER BLOCKS</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val red" id="kpi-threats">0</div>
+    <div class="kpi-label">THREATS BLOCKED</div>
+  </div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="main">
+
+  <!-- TERMINAL -->
+  <div class="terminal-panel">
+    <div class="panel-header">
+      <div class="dot-row"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+      <span>sentinel-os — runtime console</span>
+    </div>
+    <div class="terminal-body" id="terminal">
+      <div class="t-line"><span class="t-sys"># SentinelOS v1.0.0 — Deterministic Agent Runtime</span></div>
+      <div class="t-line"><span class="t-sys"># Booting subsystems...</span></div>
+      <div style="height:6px"></div>
+    </div>
+  </div>
+
+  <!-- SUBSYSTEMS -->
+  <div class="subsystems-panel">
+    <div class="panel-header">
+      <div class="dot-row"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+      <span>subsystem registry</span>
+    </div>
+    <div class="subsystem-list">
+      <div class="subsystem-item">
+        <div class="subsystem-left">
+          <div class="subsystem-icon" style="background:rgba(0,255,157,0.1)">🔧</div>
+          <div>
+            <div class="subsystem-name">runtime/</div>
+            <div class="subsystem-desc">Execution kernel, scheduler & quorum engine</div>
+          </div>
+        </div>
+        <span class="subsystem-status status-online">ONLINE</span>
+      </div>
+      <div class="subsystem-item">
+        <div class="subsystem-left">
+          <div class="subsystem-icon" style="background:rgba(255,79,106,0.1)">🔒</div>
+          <div>
+            <div class="subsystem-name">sandbox/</div>
+            <div class="subsystem-desc">Zero-trust airlock & capability-token enforcement</div>
+          </div>
+        </div>
+        <span class="subsystem-status status-online">ONLINE</span>
+      </div>
+      <div class="subsystem-item">
+        <div class="subsystem-left">
+          <div class="subsystem-icon" style="background:rgba(0,229,255,0.1)">📒</div>
+          <div>
+            <div class="subsystem-name">ledger/</div>
+            <div class="subsystem-desc">Append-only Merkle DAG state store</div>
+          </div>
+        </div>
+        <span class="subsystem-status status-active">ACTIVE</span>
+      </div>
+      <div class="subsystem-item">
+        <div class="subsystem-left">
+          <div class="subsystem-icon" style="background:rgba(255,215,0,0.1)">🌐</div>
+          <div>
+            <div class="subsystem-name">mesh/</div>
+            <div class="subsystem-desc">Model router, semantic cache & FinOps metering</div>
+          </div>
+        </div>
+        <span class="subsystem-status status-active">ACTIVE</span>
+      </div>
+      <div class="subsystem-item">
+        <div class="subsystem-left">
+          <div class="subsystem-icon" style="background:rgba(255,79,106,0.1)">⚡</div>
+          <div>
+            <div class="subsystem-name">redteam-harness/</div>
+            <div class="subsystem-desc">Automated chaos & Byzantine fault test suite</div>
+          </div>
+        </div>
+        <span class="subsystem-status status-ready">READY</span>
+      </div>
+      <div class="subsystem-item">
+        <div class="subsystem-left">
+          <div class="subsystem-icon" style="background:rgba(0,255,157,0.1)">🖥</div>
+          <div>
+            <div class="subsystem-name">console/</div>
+            <div class="subsystem-desc">Control plane with live replay & mock mode</div>
+          </div>
+        </div>
+        <span class="subsystem-status status-online">ONLINE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT FEED -->
+  <div class="feed-panel">
+    <div class="panel-header">
+      <div class="dot-row"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+      <span>live event feed</span>
+    </div>
+    <div class="event-feed" id="eventFeed"></div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div class="arch-panel">
+    <div class="panel-header">
+      <div class="dot-row"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+      <span>architecture overview</span>
+    </div>
+    <div class="arch-grid">
+      <div class="arch-card">
+        <div class="arch-card-title" style="color:var(--green)">EXECUTION KERNEL</div>
+        <div class="arch-card-body">Deterministic task scheduler with quorum-based consensus. Every agent action is sequenced, verified, and reproducible.</div>
+        <span class="arch-card-tag" style="background:rgba(0,255,157,0.1);color:var(--green)">Python / Rust</span>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-title" style="color:var(--red)">ZERO-TRUST SANDBOX</div>
+        <div class="arch-card-body">Capability-token enforcement at every boundary. No agent escapes its declared permissions. Airlock-pattern isolation.</div>
+        <span class="arch-card-tag" style="background:rgba(255,79,106,0.1);color:var(--red)">Sentinel Engine</span>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-title" style="color:var(--cyan)">MERKLE DAG LEDGER</div>
+        <div class="arch-card-body">Append-only state store with cryptographic hash chaining. Every state transition is immutable and replayable.</div>
+        <span class="arch-card-tag" style="background:rgba(0,229,255,0.1);color:var(--cyan)">Immutable Ledger</span>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-title" style="color:var(--yellow)">REDTEAM HARNESS</div>
+        <div class="arch-card-body">Automated prompt injection, Byzantine fault simulation, and chaos scenarios. Validates runtime integrity under adversarial load.</div>
+        <span class="arch-card-tag" style="background:rgba(255,215,0,0.1);color:var(--yellow)">Stress Simulator</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>Built by <a href="https://linkedin.com/in/ramon-cortez-a227a2112" target="_blank">Ramon Cortez</a> — AI Architect, San Diego</span>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;">sentinel-os · deterministic autonomous agent runtime</span>
+</div>
+
+<script>
+  // ── KPI counters
+  const kpiTargets = { tasks: 2847, agents: 12, blocks: 9341, threats: 47 };
+  const kpiIds = { tasks: 'kpi-tasks', agents: 'kpi-agents', blocks: 'kpi-blocks', threats: 'kpi-threats' };
+  let kpiCurrent = { tasks: 0, agents: 0, blocks: 0, threats: 0 };
+  function animateKPI() {
+    let done = true;
+    for (const k in kpiTargets) {
+      const step = Math.max(1, Math.ceil(kpiTargets[k] / 60));
+      kpiCurrent[k] = Math.min(kpiCurrent[k] + step, kpiTargets[k]);
+      document.getElementById(kpiIds[k]).textContent = kpiCurrent[k].toLocaleString();
+      if (kpiCurrent[k] < kpiTargets[k]) done = false;
+    }
+    if (!done) requestAnimationFrame(animateKPI);
+  }
+  setTimeout(animateKPI, 400);
+
+  // ── Terminal boot sequence
+  const terminal = document.getElementById('terminal');
+  const bootLines = [
+    { text: '$ sentinel-os boot --env production', cls: 'cmd', delay: 300 },
+    { text: '[OK] Loading execution kernel...', cls: 'pass', delay: 500 },
+    { text: '[OK] Mounting zero-trust sandbox...', cls: 'pass', delay: 700 },
+    { text: '[OK] Initializing Merkle DAG ledger...', cls: 'pass', delay: 900 },
+    { text: '[OK] Starting model mesh router...', cls: 'pass', delay: 1100 },
+    { text: '[OK] Arming redteam harness...', cls: 'pass', delay: 1300 },
+    { text: '[OK] Control plane online...', cls: 'pass', delay: 1500 },
+    { text: '', cls: 'info', delay: 1700 },
+    { text: '$ sentinel-os status --all', cls: 'cmd', delay: 1900 },
+    { text: 'SUBSYSTEMS: 6/6 ONLINE', cls: 'pass', delay: 2200 },
+    { text: 'QUORUM: ACHIEVED (3/3 nodes)', cls: 'pass', delay: 2400 },
+    { text: 'LEDGER: BLOCK #9341 SEALED', cls: 'pass', delay: 2600 },
+    { text: 'THREATS BLOCKED TODAY: 47', cls: 'warn', delay: 2800 },
+    { text: '', cls: 'info', delay: 3000 },
+    { text: '$ sentinel-os redteam run --scenario prompt-injection', cls: 'cmd', delay: 3200 },
+    { text: '[ATTACK] Injecting adversarial payload into agent-7...', cls: 'warn', delay: 3600 },
+    { text: '[SANDBOX] Capability token mismatch — request DENIED', cls: 'fail', delay: 4000 },
+    { text: '[LEDGER] Anomaly recorded — block #9342 appended', cls: 'pass', delay: 4300 },
+    { text: '[HELD] agent-7 isolated — awaiting quorum review', cls: 'warn', delay: 4600 },
+    { text: '', cls: 'info', delay: 4900 },
+    { text: '$ sentinel-os redteam run --scenario byzantine-fault', cls: 'cmd', delay: 5100 },
+    { text: '[ATTACK] Node-2 reporting conflicting state...', cls: 'warn', delay: 5500 },
+    { text: '[QUORUM] Consensus overrides byzantine node — RESOLVED', cls: 'pass', delay: 5900 },
+    { text: '[LEDGER] State divergence logged — hash mismatch flagged', cls: 'pass', delay: 6200 },
+    { text: '', cls: 'info', delay: 6500 },
+    { text: '$ sentinel-os verify --ledger --from block 9330', cls: 'cmd', delay: 6700 },
+    { text: 'Verifying hash chain integrity...', cls: 'info', delay: 7000 },
+    { text: '[PASS] Blocks 9330-9342: all hashes valid ✓', cls: 'pass', delay: 7400 },
+    { text: '[PASS] No tampering detected ✓', cls: 'pass', delay: 7600 },
+    { text: '', cls: 'info', delay: 7800 },
+    { text: 'SentinelOS runtime nominal. All systems green.', cls: 'pass', delay: 8000 },
+  ];
+
+  function addTermLine(text, cls) {
+    const line = document.createElement('div');
+    line.className = 't-line';
+    if (cls === 'cmd') {
+      line.innerHTML = `<span class="t-prompt">$</span><span class="t-cmd"> ${text.replace(/^\$ /,'')}</span>`;
+    } else {
+      const colorMap = { pass:'t-pass', fail:'t-fail', warn:'t-warn', info:'t-info', sys:'t-sys' };
+      line.innerHTML = `<span class="${colorMap[cls]||'t-white'}">${text}</span>`;
+    }
+    terminal.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+  }
+
+  bootLines.forEach(({ text, cls, delay }) => {
+    setTimeout(() => addTermLine(text, cls), delay);
+  });
+
+  // cursor
+  setTimeout(() => {
+    const cur = document.createElement('div');
+    cur.className = 't-line';
+    cur.innerHTML = `<span class="t-prompt">$</span> <span class="cursor"></span>`;
+    terminal.appendChild(cur);
+    terminal.scrollTop = terminal.scrollHeight;
+  }, 8400);
+
+  // ── Live event feed
+  const events = [
+    { color:'#00ff9d', text:'runtime/scheduler — task batch queued', sub:'12 agents · priority HIGH' },
+    { color:'#ff4f6a', text:'sandbox/airlock — unauthorized tool call blocked', sub:'agent-3 · capability: file_write · DENIED' },
+    { color:'#00e5ff', text:'ledger/ — block #9342 sealed', sub:'hash: 7f3a9b2c… · 23 state transitions' },
+    { color:'#ffd700', text:'mesh/router — rate limit approaching', sub:'model: gpt-4o · 847/1000 req/min' },
+    { color:'#00ff9d', text:'runtime/quorum — consensus achieved', sub:'nodes: 3/3 · latency: 12ms' },
+    { color:'#ff4f6a', text:'redteam — prompt injection attempt detected', sub:'scenario: jailbreak-v2 · HELD' },
+    { color:'#00e5ff', text:'ledger/ — hash chain verified', sub:'blocks 9330-9342 · integrity: OK' },
+    { color:'#ffd700', text:'mesh/cache — semantic cache hit', sub:'similarity: 0.94 · saved 1 API call' },
+    { color:'#00ff9d', text:'sandbox/ — capability token issued', sub:'agent-9 · scope: read_only · ttl: 60s' },
+    { color:'#ff4f6a', text:'redteam — Byzantine fault simulated', sub:'node-2 conflict · quorum override applied' },
+    { color:'#00e5ff', text:'runtime/ — task completed successfully', sub:'agent-11 · duration: 2.3s · exit: 0' },
+    { color:'#ffd700', text:'mesh/metering — FinOps report generated', sub:'cost: $0.0032 · tokens: 847' },
+  ];
+
+  const feed = document.getElementById('eventFeed');
+  let eventIdx = 0;
+
+  function addEvent() {
+    const e = events[eventIdx % events.length];
+    const now = new Date();
+    const time = now.toTimeString().slice(0,8);
+    const item = document.createElement('div');
+    item.className = 'event-item';
+    item.innerHTML = `
+      <span class="event-time">${time}</span>
+      <div class="event-dot" style="background:${e.color}"></div>
+      <div>
+        <div class="event-text">${e.text}</div>
+        <div class="event-sub">${e.sub}</div>
+      </div>`;
+    feed.insertBefore(item, feed.firstChild);
+    if (feed.children.length > 20) feed.removeChild(feed.lastChild);
+    eventIdx++;
+  }
+
+  // initial events
+  for (let i = 0; i < 6; i++) setTimeout(addEvent, i * 200);
+  setInterval(addEvent, 3200);
+</script>
+</body>
+</html>
