@@ -313,13 +313,14 @@
     <span class="badge badge-green">RUNTIME: ONLINE</span>
     <span class="badge badge-cyan">6 SUBSYSTEMS</span>
     <span class="badge badge-yellow">v1.0.0</span>
+    <span class="badge badge-yellow">DEMO · SIMULATED DATA</span>
   </div>
 </div>
 
 <!-- HERO -->
 <div class="hero">
   <h1>Autonomous Agent <span>Operating System</span></h1>
-  <p>The foundational infrastructure layer that sits beneath every agent, model, and gateway — controlling how multi-agent swarms are scheduled, isolated, verified, and audited at enterprise scale.</p>
+  <p>The foundational infrastructure layer that sits beneath every agent, model, and gateway — controlling how multi-agent swarms are scheduled, isolated, verified, and audited.</p>
   <div class="hero-tags">
     <span class="tag">execution-kernel</span>
     <span class="tag">zero-trust-sandbox</span>
@@ -349,6 +350,7 @@
     <div class="kpi-label">THREATS BLOCKED</div>
   </div>
 </div>
+<div style="text-align:center;font-size:11px;opacity:.65;margin:-4px 0 12px;">Demo figures. Counters, terminal output and the event feed are simulated.</div>
 
 <!-- MAIN GRID -->
 <div class="main">
@@ -503,7 +505,7 @@
   // ── Terminal boot sequence
   const terminal = document.getElementById('terminal');
   const bootLines = [
-    { text: '$ sentinel-os boot --env production', cls: 'cmd', delay: 300 },
+    { text: '$ sentinel-os boot --env demo', cls: 'cmd', delay: 300 },
     { text: '[OK] Loading execution kernel...', cls: 'pass', delay: 500 },
     { text: '[OK] Mounting zero-trust sandbox...', cls: 'pass', delay: 700 },
     { text: '[OK] Initializing Merkle DAG ledger...', cls: 'pass', delay: 900 },
@@ -515,7 +517,7 @@
     { text: 'SUBSYSTEMS: 6/6 ONLINE', cls: 'pass', delay: 2200 },
     { text: 'QUORUM: ACHIEVED (3/3 nodes)', cls: 'pass', delay: 2400 },
     { text: 'LEDGER: BLOCK #9341 SEALED', cls: 'pass', delay: 2600 },
-    { text: 'THREATS BLOCKED TODAY: 47', cls: 'warn', delay: 2800 },
+    { text: 'THREATS BLOCKED (SIMULATED): 47', cls: 'warn', delay: 2800 },
     { text: '', cls: 'info', delay: 3000 },
     { text: '$ sentinel-os redteam run --scenario prompt-injection', cls: 'cmd', delay: 3200 },
     { text: '[ATTACK] Injecting adversarial payload into agent-7...', cls: 'warn', delay: 3600 },

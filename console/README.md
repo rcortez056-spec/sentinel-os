@@ -2,7 +2,7 @@
 
 **Control Plane — Live Dashboard & Fleet Monitor**
 
-The operational interface for SentinelOS. Displays real-time agent fleet status, ledger state, threat counters, and event feed.
+The operational interface for SentinelOS. Displays agent fleet status, ledger state, threat counters, and event feed (simulated data in this demo).
 
 ## Features
 
@@ -16,4 +16,4 @@ The operational interface for SentinelOS. Displays real-time agent fleet status,
 
 **[sentinel-os-wheat.vercel.app](https://sentinel-os-wheat.vercel.app)**
 
-Built as a static HTML control plane. No backend required — demonstrates the full architecture story in one page.
+Built as a static HTML control plane. No backend required — all numbers, terminal output and events are scripted to demonstrate the architecture in one page.

@@ -5,13 +5,15 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-SentinelOS-00ff9d?style=for-the-badge&logo=vercel&logoColor=black)](https://sentinel-os-wheat.vercel.app)
 [![Built by Ramon Cortez](https://img.shields.io/badge/Built%20by-Ramon%20Cortez-00e5ff?style=for-the-badge)](https://linkedin.com/in/ramon-cortez-a227a2112)
 
+> **Status: architecture demo.** The live console is a static page with scripted, simulated data (counters, terminal output and event feed are not coming from a running system). The subsystem folders document each component's responsibilities and interface. Related repositories below implement parts of the design.
+
 ---
 
 ## Overview
 
-SentinelOS is the foundational infrastructure layer that sits beneath every agent, model, and gateway. It controls how multi-agent swarms are **scheduled**, **isolated**, **verified**, and **audited** at enterprise scale.
+SentinelOS is the foundational infrastructure layer that sits beneath every agent, model, and gateway. It is designed to control how multi-agent swarms are **scheduled**, **isolated**, **verified**, and **audited**.
 
-This monorepo ties together the core subsystems of a production-grade autonomous agent runtime — forming a complete operating system for deterministic AI execution.
+This monorepo lays out the core subsystems of an autonomous agent runtime as a working architecture demo of deterministic AI execution.
 
 ---
 
@@ -47,7 +49,7 @@ Semantic cache, rate-limit enforcement, and cost metering across model providers
 Automated prompt injection, Byzantine fault simulation, and chaos scenarios. Validates runtime integrity under adversarial load. If the system breaks, it breaks here — not in production.
 
 ### `console/` — Control Plane
-Live control plane showing agent fleet status, event feed, ledger state, and threat counters in real time.
+Demo control plane showing agent fleet status, event feed, ledger state, and threat counters with simulated data.
 
 ---
 
@@ -63,14 +65,14 @@ Live control plane showing agent fleet status, event feed, ledger state, and thr
 
 ## Why SentinelOS
 
-Most agent frameworks stop at orchestration. SentinelOS goes deeper:
+Most agent frameworks stop at orchestration. SentinelOS is designed to go deeper:
 
 - **Determinism** — same inputs, same outputs, every time. No silent divergence.
 - **Zero trust** — every agent is treated as untrusted until its capability token is verified.
 - **Immutable audit trail** — every state transition is hashed, chained, and replayable.
-- **Adversarial resilience** — the redteam harness attacks the system continuously so production never sees a first-time failure.
+- **Adversarial resilience** — the redteam harness is meant to attack the system before production ever does.
 
-This is not a prompt wrapper. This is infrastructure.
+The goal is infrastructure, not a prompt wrapper.
 
 ---
 
