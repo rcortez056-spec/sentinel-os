@@ -2,6 +2,8 @@
 
 **Execution Kernel — Task Scheduler & Quorum Engine**
 
+> **Status:** design document. This folder describes the intended responsibilities; the code is not in this repository. See the root README for what exists today.
+
 The core execution layer of SentinelOS. Responsible for deterministic task scheduling, quorum-based consensus, and agent lifecycle management.
 
 ## Responsibilities

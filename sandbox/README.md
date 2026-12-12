@@ -2,6 +2,8 @@
 
 **Zero-Trust Airlock & Capability-Token Enforcement**
 
+> **Status:** design document. This folder describes the intended responsibilities; the code is not in this repository. See the root README for what exists today.
+
 The isolation boundary for every agent in SentinelOS. No agent executes outside its declared capability scope.
 
 ## Responsibilities

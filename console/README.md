@@ -2,6 +2,8 @@
 
 **Control Plane — Live Dashboard & Fleet Monitor**
 
+> **Status:** demo only. The page at the repo root (`index.html`) shows scripted, simulated data. There is no running control plane behind it.
+
 The operational interface for SentinelOS. Displays agent fleet status, ledger state, threat counters, and event feed (simulated data in this demo).
 
 ## Features

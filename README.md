@@ -63,6 +63,15 @@ Demo control plane showing agent fleet status, event feed, ledger state, and thr
 
 ---
 
+## Honest limits
+
+- **Only the demo page is code.** `index.html` is a static page with scripted, simulated data. Counters, terminal output and the event feed do not come from a running system.
+- **The subsystem folders are design documents.** `runtime/`, `sandbox/`, `ledger/`, `mesh/`, `redteam-harness/` and `console/` each hold a README describing intended responsibilities. The code for them is not in this repository.
+- **What exists elsewhere:** [Airlock](https://github.com/rcortez056-spec/airlock) is a working outbound-action firewall with tests, and [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger) is a single-page hash-chained ledger demo. Neither is wired into a SentinelOS runtime.
+- **No tests or CI here**, because there is no executable code to test.
+
+---
+
 ## Why SentinelOS
 
 Most agent frameworks stop at orchestration. SentinelOS is designed to go deeper:
