@@ -2,6 +2,8 @@
 
 **Append-Only Merkle DAG State Store & Deterministic Replay Engine**
 
+> **Status:** design document. This folder describes the intended responsibilities; the code is not in this repository. See the root README for what exists today.
+
 The immutable audit layer of SentinelOS. Every state transition is cryptographically hashed, chained, and replayable.
 
 ## Responsibilities

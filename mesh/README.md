@@ -2,6 +2,8 @@
 
 **Model Router, Semantic Cache & FinOps Metering**
 
+> **Status:** design document. This folder describes the intended responsibilities; the code is not in this repository. See the root README for what exists today.
+
 The intelligence routing layer of SentinelOS. Routes agent requests to the right model at the right cost tier, with semantic caching to avoid redundant API calls.
 
 ## Responsibilities

@@ -2,6 +2,8 @@
 
 **Automated Chaos, Prompt-Injection & Byzantine Fault Test Suite**
 
+> **Status:** design document. This folder describes the intended responsibilities; the code is not in this repository. See the root README for what exists today.
+
 The adversarial validation layer of SentinelOS. If the system breaks, it breaks here — not in production.
 
 ## Scenarios
