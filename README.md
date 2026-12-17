@@ -23,7 +23,7 @@ This monorepo lays out the core subsystems of an autonomous agent runtime as a w
 sentinel-os/
 ├── runtime/            # Execution kernel, scheduler & quorum engine
 ├── sandbox/            # Zero-trust airlock & capability-token enforcement
-├── ledger/             # Append-only Merkle DAG state store & replay engine
+├── ledger/             # Append-only, hash-chained state store & replay engine
 ├── mesh/               # Model router, semantic cache & FinOps metering
 ├── redteam-harness/    # Automated chaos, prompt-injection & Byzantine fault suite
 └── console/            # Control plane (live demo)
@@ -39,8 +39,8 @@ Deterministic task scheduler with quorum-based consensus. Every agent action is 
 ### `sandbox/` — Zero-Trust Airlock
 Capability-token enforcement at every boundary. No agent escapes its declared permissions. Wraps [Sentinel Engine](https://github.com/rcortez056-spec/sentinel_guard_engine) for real-time threat detection and [Airlock](https://github.com/rcortez056-spec/airlock) for hard isolation.
 
-### `ledger/` — Merkle DAG State Store
-Append-only state store with cryptographic hash chaining. Every state transition is immutable and replayable. Powered by [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger). Tamper detection built in.
+### `ledger/` — Hash-Chained State Store
+Append-only state store with cryptographic hash chaining. Every state transition is appended to the chain and replayable. Powered by [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger). Tamper detection built in.
 
 ### `mesh/` — Model Router & FinOps
 Semantic cache, rate-limit enforcement, and cost metering across model providers. Routes agent requests to the right model at the right cost tier.
@@ -59,7 +59,7 @@ Demo control plane showing agent fleet status, event feed, ledger state, and thr
 |------|--------------------|
 | [sentinel_guard_engine](https://github.com/rcortez056-spec/sentinel_guard_engine) | Threat detection layer powering `sandbox/` |
 | [airlock](https://github.com/rcortez056-spec/airlock) | Hard isolation boundary for `sandbox/` |
-| [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger) | Merkle DAG state store powering `ledger/` |
+| [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger) | Hash-chained state store powering `ledger/` |
 
 ---
 
@@ -78,7 +78,7 @@ Most agent frameworks stop at orchestration. SentinelOS is designed to go deeper
 
 - **Determinism** — same inputs, same outputs, every time. No silent divergence.
 - **Zero trust** — every agent is treated as untrusted until its capability token is verified.
-- **Immutable audit trail** — every state transition is hashed, chained, and replayable.
+- **Tamper-evident audit trail** — every state transition is hashed, chained, and replayable.
 - **Adversarial resilience** — the redteam harness is meant to attack the system before production ever does.
 
 The goal is infrastructure, not a prompt wrapper.

@@ -1,15 +1,15 @@
 # ledger/
 
-**Append-Only Merkle DAG State Store & Deterministic Replay Engine**
+**Append-Only, Hash-Chained State Store & Deterministic Replay Engine**
 
 > **Status:** design document. This folder describes the intended responsibilities; the code is not in this repository. See the root README for what exists today.
 
-The immutable audit layer of SentinelOS. Every state transition is cryptographically hashed, chained, and replayable.
+The tamper-evident audit layer of SentinelOS. Every state transition is cryptographically hashed, chained, and replayable.
 
 ## Responsibilities
 
 - Append every agent state transition as a new block
-- Hash-chain each block to the previous (Merkle DAG)
+- Hash-chain each block to the previous
 - Detect tampering via hash mismatch verification
 - Support deterministic replay from any block height
 - Expose block state to `console/` and `runtime/`
@@ -31,4 +31,4 @@ ledger.replay(from_block=9330, to_block=9342)
 
 ## Related
 
-- [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger) — Core Merkle DAG implementation
+- [truth-engine-immutable-ledger](https://github.com/rcortez056-spec/truth-engine-immutable-ledger) — Core hash-chain implementation

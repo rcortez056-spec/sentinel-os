@@ -29,4 +29,4 @@ runtime.status(task_id="t-001")
 ## Related
 
 - `sandbox/` — All tasks execute inside the zero-trust airlock
-- `ledger/` — Every task outcome is appended to the immutable state ledger
+- `ledger/` — Every task outcome is appended to the append-only state ledger
