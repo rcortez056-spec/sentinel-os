@@ -324,7 +324,7 @@
   <div class="hero-tags">
     <span class="tag">execution-kernel</span>
     <span class="tag">zero-trust-sandbox</span>
-    <span class="tag">merkle-ledger</span>
+    <span class="tag">hash-chained-ledger</span>
     <span class="tag">model-mesh</span>
     <span class="tag">redteam-harness</span>
     <span class="tag">control-plane</span>
@@ -400,7 +400,7 @@
           <div class="subsystem-icon" style="background:rgba(0,229,255,0.1)">📒</div>
           <div>
             <div class="subsystem-name">ledger/</div>
-            <div class="subsystem-desc">Append-only Merkle DAG state store</div>
+            <div class="subsystem-desc">Append-only, hash-chained state store</div>
           </div>
         </div>
         <span class="subsystem-status status-active">ACTIVE</span>
@@ -465,9 +465,9 @@
         <span class="arch-card-tag" style="background:rgba(255,79,106,0.1);color:var(--red)">Sentinel Engine</span>
       </div>
       <div class="arch-card">
-        <div class="arch-card-title" style="color:var(--cyan)">MERKLE DAG LEDGER</div>
-        <div class="arch-card-body">Append-only state store with cryptographic hash chaining. Every state transition is immutable and replayable.</div>
-        <span class="arch-card-tag" style="background:rgba(0,229,255,0.1);color:var(--cyan)">Immutable Ledger</span>
+        <div class="arch-card-title" style="color:var(--cyan)">HASH-CHAINED LEDGER</div>
+        <div class="arch-card-body">Append-only state store with cryptographic hash chaining. Every state transition is appended to the chain and replayable.</div>
+        <span class="arch-card-tag" style="background:rgba(0,229,255,0.1);color:var(--cyan)">Tamper-Evident Ledger</span>
       </div>
       <div class="arch-card">
         <div class="arch-card-title" style="color:var(--yellow)">REDTEAM HARNESS</div>
@@ -508,7 +508,7 @@
     { text: '$ sentinel-os boot --env demo', cls: 'cmd', delay: 300 },
     { text: '[OK] Loading execution kernel...', cls: 'pass', delay: 500 },
     { text: '[OK] Mounting zero-trust sandbox...', cls: 'pass', delay: 700 },
-    { text: '[OK] Initializing Merkle DAG ledger...', cls: 'pass', delay: 900 },
+    { text: '[OK] Initializing hash-chained ledger...', cls: 'pass', delay: 900 },
     { text: '[OK] Starting model mesh router...', cls: 'pass', delay: 1100 },
     { text: '[OK] Arming redteam harness...', cls: 'pass', delay: 1300 },
     { text: '[OK] Control plane online...', cls: 'pass', delay: 1500 },
